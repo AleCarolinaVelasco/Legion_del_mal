@@ -1,28 +1,40 @@
-name: Actividad 4 - Pipeline CI
+name: Actividad 4 - Pipeline Personalizado
 
 # Controla cuándo se ejecuta el flujo
 on:
-  # Permite ejecutar este flujo manualmente desde la pestaña Actions
+  # Se ejecuta automáticamente al hacer push a la rama main
+  push:
+    branches: [ "main" ]
+  # También permite ejecutarlo manualmente con el botón Run workflow
   workflow_dispatch:
 
-# Un workflow está compuesto por uno o más trabajos (jobs)
 jobs:
-  # Este trabajo se llama "build"
-  build:
-    # Tipo de servidor virtual donde correrá (Linux Ubuntu)
+  verificar-proyecto:
     runs-on: ubuntu-latest
 
-    # Lista de pasos secuenciales que ejecutará el servidor
     steps:
-      # Paso 1: Descarga los archivos de tu repositorio dentro del servidor virtual
-      - uses: actions/checkout@v4
+      # Paso 1: Descarga los archivos del repositorio en el servidor virtual
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
 
-      # Paso 2: Ejecuta un comando de una sola línea
-      - name: Run a one-line script
-        run: echo Hello, world!
-
-      # Paso 3: Ejecuta varios comandos seguidos usando la barra vertical (|)
-      - name: Run a multi-line script
+      # Paso 2: Muestra información usando variables de entorno de GitHub
+      - name: Identificar agente y repositorio
         run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
+          echo "=========================================="
+          echo "Iniciando protocolo de verificacion..."
+          echo "Agente ejecutor: ${{ github.actor }}"
+          echo "Repositorio: ${{ github.repository }}"
+          echo "Rama activa: ${{ github.ref_name }}"
+          echo "ID del Commit: ${{ github.sha }}"
+          echo "=========================================="
+
+      # Paso 3: Ejecuta comandos de Linux para revisar fecha, sistema y archivos
+      - name: Auditar estructura de carpetas y fecha
+        run: |
+          echo "Fecha y hora en el servidor:"
+          date
+          echo "------------------------------------------"
+          echo "Contenido de la carpeta raiz del proyecto:"
+          ls -la
+          echo "------------------------------------------"
+          echo "Verificacion completada con exito!"
