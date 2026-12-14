@@ -1,0 +1,28 @@
+name: Actividad 4 - Pipeline CI
+
+# Controla cuándo se ejecuta el flujo
+on:
+  # Permite ejecutar este flujo manualmente desde la pestaña Actions
+  workflow_dispatch:
+
+# Un workflow está compuesto por uno o más trabajos (jobs)
+jobs:
+  # Este trabajo se llama "build"
+  build:
+    # Tipo de servidor virtual donde correrá (Linux Ubuntu)
+    runs-on: ubuntu-latest
+
+    # Lista de pasos secuenciales que ejecutará el servidor
+    steps:
+      # Paso 1: Descarga los archivos de tu repositorio dentro del servidor virtual
+      - uses: actions/checkout@v4
+
+      # Paso 2: Ejecuta un comando de una sola línea
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Paso 3: Ejecuta varios comandos seguidos usando la barra vertical (|)
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
